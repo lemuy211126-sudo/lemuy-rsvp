@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:wght@400;500;600&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{overflow:hidden;height:auto;}
+body{font-family:'Lato',sans-serif;background:#fff;color:#4a4a4a;padding:2rem 1rem;}
+.wrap{max-width:580px;margin:0 auto;}
+h1{font-family:'Cormorant Garant',serif;font-size:28px;font-weight:500;text-align:center;letter-spacing:0.08em;margin-bottom:4px;color:#671700;}
+.sub{text-align:center;font-size:13px;color:#888;margin-bottom:1.5rem;font-weight:300;letter-spacing:0.02em;}
+.notice{border:1px solid #e8e8e8;border-radius:8px;padding:12px 16px;font-size:13px;color:#5a5a5a;margin-bottom:1.5rem;line-height:1.7;background:#f9f9f9;}
+.card{border:1px solid #e8e8e8;border-radius:12px;padding:1.25rem;margin-bottom:1rem;background:#fff;}
+.slabel{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#6b6b6b;margin-bottom:14px;display:block;font-weight:400;}
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:13px;color:#5a5a5a;margin-bottom:5px;}
+.field input,.field select,.field textarea{width:100%;padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;color:#3a3a3a;background:#fff;outline:none;font-family:'Lato',sans-serif;height:40px;box-sizing:border-box;}
+.field textarea{height:auto;min-height:70px;resize:vertical;}
+.field select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#671700;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.toggle-wrap{display:flex;gap:8px;}
+.tog{flex:1;padding:9px;text-align:center;font-size:14px;border:1px solid #ddd;border-radius:8px;cursor:pointer;color:#5a5a5a;background:#fff;transition:all 0.15s;font-family:'Lato',sans-serif;}
+.tog.active{border-color:#671700;color:#fff;background:#671700;}
+.guest-block{border-top:1px solid #e8e8e8;padding-top:14px;margin-top:14px;}
+.guest-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.guest-num{font-size:13px;color:#5a5a5a;}
+.remove-btn{background:none;border:none;color:#aaa;cursor:pointer;font-size:20px;line-height:1;padding:0 4px;}
+.remove-btn:hover{color:#671700;}
+.add-btn{width:100%;padding:9px;background:none;border:1px dashed #ddd;border-radius:8px;font-size:13px;color:#888;cursor:pointer;margin-top:8px;font-family:'Lato',sans-serif;}
+.add-btn:hover{background:#f9f9f9;border-color:#bbb;}
+.submit-btn{width:100%;padding:13px;background:#671700;color:#fff;border:none;border-radius:8px;font-size:15px;cursor:pointer;margin-top:0.5rem;letter-spacing:0.05em;font-family:'Lato',sans-serif;}
+.submit-btn:hover{background:#7a1e00;}
+.submit-btn:disabled{background:#c4957a;cursor:not-allowed;}
+.consent-note{font-size:11px;color:#aaa;text-align:center;margin-top:10px;line-height:1.6;}
+.hidden{display:none;}
+.success{text-align:center;padding:2rem;font-size:15px;color:#4a4a4a;line-height:1.8;}
+.success p:first-child{font-family:'Cormorant Garant',serif;font-size:26px;color:#671700;}
+.error-msg{color:#671700;font-size:13px;margin-top:8px;text-align:center;} .field-err{color:#671700;font-size:12px;margin-top:5px;font-weight:400;} .field-err.suggest{color:#b06000;} .field input.invalid,.field input.invalid:focus{border-color:#671700;background:#fff8f8;} .field input.invalid+.field-err ~ label, label.err{color:#671700;}
+@media(max-width:600px){
+h1{font-size:25px;}
+.sub{font-size:12px;}
+.notice{font-size:12px;}
+.slabel{font-size:10px;}
+.field label{font-size:12px;}
+.field input,.field select,.field textarea{font-size:13px;}
+.tog{font-size:13px;}
+.guest-num{font-size:12px;}
+.add-btn{font-size:12px;}
+.submit-btn{font-size:14px;}
+.success{font-size:14px;}
+.success p:first-child{font-size:23px;}
+.error-msg{font-size:12px;}
+.consent-note{font-size:11px;}
+}
+.form-top{position:relative;}
+.edit-rsvp-btn{position:absolute;top:-6px;right:0;padding:8px 14px;background:#671700;color:#fff;border-radius:6px;font-size:12px;text-decoration:none;letter-spacing:0.04em;font-family:'Lato',sans-serif;}
+.edit-rsvp-btn:hover{background:#7a1e00;}
+@media(max-width:600px){.edit-rsvp-btn{position:static;display:block;margin:0 0 12px auto;}}
+</style>
+</head>
+<body>
+<div class="wrap" id="page-top">
+  <div class="form-top">
+    <a href="https://leroyandmuy.wixsite.com/lemuy/edit-your-rsvp" class="edit-rsvp-btn" target="_parent">Edit your RSVP</a>
+    <h1>Leroy &amp; Muy</h1>
+    <p class="sub">21 November 2026 &nbsp;&middot;&nbsp; Pullman Albert Park &nbsp;&middot;&nbsp; Please RSVP by 1 August 2026</p>
+  </div>
+
+  <div class="notice">
+    Due to venue capacity, additional guests are by invitation only. If your invitation includes a partner, children, or family members, please add them below. Otherwise please contact us directly before adding guests.
+    <br/><br/>If you experience any glitches or errors filling out the form on mobile, please view on desktop.
+  </div>
+
+  <form id="rsvp-form">
+    <div class="card">
+      <span class="slabel">Your details</span>
+      <div class="row2">
+        <div class="field"><label>First name *</label><input type="text" id="first_name" placeholder="First name" oninput="clearErr('first_name')"/><div class="field-err hidden" id="err-first_name">Please check your first name.</div></div>
+        <div class="field"><label>Last name *</label><input type="text" id="last_name" placeholder="Last name" oninput="clearErr('last_name')"/><div class="field-err hidden" id="err-last_name">Please check your last name.</div></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label>Age group *</label>
+          <select id="age_self">
+            <option>Adult</option>
+            <option>Child (under 12)</option>
+            <option>Infant</option>
+          </select>
+        </div>
+        <div class="field"><label>Contact number *</label><input type="tel" id="phone" placeholder="e.g. 0412 345 678" oninput="clearErr('phone')"/><div class="field-err hidden" id="err-phone">Please check your contact number.</div></div>
+      </div>
+      <div class="field">
+        <label>Email address *</label>
+        <input type="email" id="email" placeholder="your@email.com" oninput="clearEmailErr()" onblur="validateEmailField()"/>
+        <div class="field-err hidden" id="email-err"></div>
+      </div>
+      <div class="field">
+        <label>Will you be attending? *</label>
+        <div class="toggle-wrap">
+          <div class="tog active" onclick="setAttending('yes',this)">Attending</div>
+          <div class="tog" onclick="setAttending('no',this)">Not attending</div>
+        </div>
+        <input type="hidden" id="attending-val" value="yes"/>
+      </div>
+      <div class="field">
+        <label>Meal preference</label>
+        <select id="meal_self">
+          <option value="No dietary requirements">No dietary requirements</option>
+          <option value="Vegetarian">Vegetarian</option>
+          <option value="Vegan">Vegan</option>
+        </select>
+      </div>
+      <div class="field"><label>Dietary restrictions or allergies</label><input type="text" id="dietary_self" placeholder="e.g. gluten free, nut allergy"/></div>
+    </div>
+
+    <div class="card" id="guests-card">
+      <span class="slabel">Additional guests</span>
+      <p style="font-size:13px;color:#888;margin-bottom:14px;">Add your partner, children, or any guests included in your invitation. Maximum 7.</p>
+      <div id="guest-list"></div>
+      <button type="button" class="add-btn" id="add-btn" onclick="addGuest()">+ Add a guest</button>
+    </div>
+
+    <div class="card" id="extras-card">
+      <span class="slabel">A little extra</span>
+      <div class="field"><label>Song request</label><input type="text" id="song" placeholder="A song you'd love to hear on the night"/></div>
+      <div class="field"><label>Message for the couple</label><textarea id="message" placeholder="Leave us a note..."></textarea></div>
+    </div>
+
+    <div class="card hidden" id="decline-card">
+      <span class="slabel">We'll miss you</span>
+      <div class="field"><label>Feel free to leave a message</label><textarea id="decline_message" placeholder="Your message..."></textarea></div>
+    </div>
+
+    <div class="error-msg hidden" id="error-msg">Something went wrong. Please try again or contact us directly.</div>
+    <button type="submit" class="submit-btn" id="submit-btn">Submit RSVP</button>
+    <p class="consent-note">By submitting your RSVP, you agree to receive wedding updates and reminders from Leroy &amp; Muy via email.</p>
+  </form>
+
+  <div class="success hidden" id="success-msg">
+    <div id="success-attending">
+      <p style="font-size:22px;margin-bottom:8px;">Thank you!</p>
+      <p>We've received your RSVP and can't wait to celebrate with you.<br/>See you on 21 November 2026.</p>
+    </div>
+    <div id="success-not-attending" style="display:none;">
+      <p style="font-size:22px;margin-bottom:8px;">Thank you!</p>
+      <p>Thank you so much for letting us know. We are sad that you won't be able to make it, but we look forward to celebrating with you another time very soon.</p>
+    </div>
+    <p style="margin-top:16px;font-size:13px;color:#888;">Leroy &amp; Muy</p>
+    <p style="margin-top:16px;font-size:12px;color:#bbb;line-height:1.7;">To make sure our reminders and updates reach you, please save <strong style="color:#aaa;">lemuy211126@gmail.com</strong> to your contacts and check your spam folder if you don't hear from us.</p>
+    <p style="margin-top:20px;font-size:13px;color:#888;">Need to make a change? <a href="https://leroyandmuy.wixsite.com/lemuy/edit-your-rsvp" style="color:#671700;text-decoration:underline;" target="_parent">Edit your RSVP</a></p>
+  </div>
+</div>
+
+<script>
+  var KLAVIYO_API        = 'RT8tLj';
+  var LIST_ATTENDING     = 'RxPbUh';
+  var LIST_NOT_ATTENDING = 'XvPph4';
+  var KLAVIYO_REVISION   = '2026-04-15';
+  var guestCount = 0;
+  var maxGuests  = 7;
+
+  // ─── Wix iframe height fix ───────────────────────────────────────────────────
+  // browser scrollHeight never shrinks once grown, so measuring it gives a
+  // permanently-inflated number after guests are added then removed.
+  // Instead we measure the actual rendered bottom of the #page-top element,
+  // which correctly shrinks when guests are removed. We add 40px bottom padding
+  // so the last element is never clipped by the iframe edge.
+
+  function reportHeight() {
+    var wrap = document.getElementById('page-top');
+    var h = Math.ceil(wrap.getBoundingClientRect().bottom) + 40;
+    try { window.parent.postMessage({ type: 'wix-height', height: h }, '*'); } catch(e) {}
+    try { window.parent.postMessage(JSON.stringify({ type: 'height', value: h }), '*'); } catch(e) {}
+  }
+
+  reportHeight();
+  window.addEventListener('load', reportHeight);
+
+  // Fire on every DOM change (guest added/removed, sections shown/hidden)
+  if (window.MutationObserver) {
+    new MutationObserver(function(){ setTimeout(reportHeight, 30); }).observe(
+      document.getElementById('page-top'),
+      { childList: true, subtree: true, attributes: true, characterData: true }
+    );
+  }
+
+  // Fire on any layout resize (window resize, font load, etc.)
+  if (window.ResizeObserver) {
+    new ResizeObserver(function(){ setTimeout(reportHeight, 30); }).observe(
+      document.getElementById('page-top')
+    );
+  }
+
+  // Safety-net poll for 20 seconds after load
+  var _p = 0;
+  var _t = setInterval(function(){ reportHeight(); if (++_p > 66) clearInterval(_t); }, 300);
+
+  function updateHeight() { setTimeout(reportHeight, 50); }
+
+  function scrollToTop() {
+    try { window.scrollTo({ top: 0, left: 0, behavior: 'smooth' }); } catch(e) { window.scrollTo(0, 0); }
+  }
+
+  function scrollToElement(el) {
+    if (!el) return;
+    setTimeout(function() {
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      catch(e) { el.scrollIntoView(false); }
+    }, 80);
+  }
+  // ─────────────────────────────────────────────────────────────────────────────
+
+  function val(id) {
+    var el = document.getElementById(id);
+    return el ? el.value : '';
+  }
+
+  function toggleOther(n, sel) {
+    var wrap  = document.getElementById('g' + n + '_other_wrap');
+    var input = document.getElementById('g' + n + '_other');
+    if (sel.value === 'Other') { wrap.style.display = 'block'; input.required = true; }
+    else { wrap.style.display = 'none'; input.required = false; input.value = ''; }
+  }
+
+  function toggleBabyFood(n, sel) {
+    var wrap = document.getElementById('g' + n + '_babyfood_wrap');
+    wrap.style.display = sel.value === 'Infant' ? 'block' : 'none';
+  }
+
+  function setBabyFood(n, v, el) {
+    document.querySelectorAll('#g' + n + '_babyfood_wrap .tog').forEach(function(t){ t.classList.remove('active'); });
+    el.classList.add('active');
+    document.getElementById('g' + n + '_babyfood_val').value = v;
+  }
+
+  function setAttending(v, el) {
+    var wrap = el.parentElement;
+    wrap.querySelectorAll('.tog').forEach(function(o){ o.classList.remove('active'); });
+    el.classList.add('active');
+    document.getElementById('attending-val').value = v;
+    document.getElementById('guests-card').style.display  = v === 'yes' ? 'block' : 'none';
+    document.getElementById('extras-card').style.display  = v === 'yes' ? 'block' : 'none';
+    document.getElementById('decline-card').style.display = v === 'no'  ? 'block' : 'none';
+    updateHeight();
+  }
+
+  function addGuest() {
+    if (guestCount >= maxGuests) return;
+    guestCount++;
+    var n = guestCount;
+    var div = document.createElement('div');
+    div.className = 'guest-block';
+    div.id = 'guest-' + n;
+    div.innerHTML =
+      '<div class="guest-header">' +
+        '<span class="guest-num">Guest ' + n + '</span>' +
+        '<button type="button" class="remove-btn" onclick="removeGuest(' + n + ')">&#215;</button>' +
+      '</div>' +
+      '<div class="row2">' +
+        '<div class="field"><label>First name</label><input type="text" id="g' + n + '_first" placeholder="First name"/></div>' +
+        '<div class="field"><label>Last name</label><input type="text" id="g' + n + '_last" placeholder="Last name"/></div>' +
+      '</div>' +
+      '<div class="field"><label>Relation to you *</label>' +
+        '<select id="g' + n + '_relation" onchange="toggleOther(' + n + ',this)">' +
+          '<option value="Partner">Partner</option><option value="Child">Child</option>' +
+          '<option value="Parent">Parent</option><option value="Sibling">Sibling</option>' +
+          '<option value="Other">Other</option>' +
+        '</select>' +
+        '<div id="g' + n + '_other_wrap" style="display:none;margin-top:8px;">' +
+          '<input type="text" id="g' + n + '_other" placeholder="Please specify *"/>' +
+        '</div>' +
+      '</div>' +
+      '<div class="field"><label>Age group</label>' +
+        '<select id="g' + n + '_age" onchange="toggleBabyFood(' + n + ',this)">' +
+          '<option>Adult</option><option>Child (under 12)</option><option>Infant</option>' +
+        '</select></div>' +
+      '<div id="g' + n + '_babyfood_wrap" style="display:none;margin-top:-6px;margin-bottom:14px;">' +
+        '<label style="display:block;font-size:13px;color:#5a5a5a;margin-bottom:5px;">Does the venue need to provide baby food?</label>' +
+        '<div class="toggle-wrap">' +
+          '<div class="tog active" onclick="setBabyFood(' + n + ',\'yes\',this)">Yes</div>' +
+          '<div class="tog" onclick="setBabyFood(' + n + ',\'no\',this)">No</div>' +
+        '</div>' +
+        '<input type="hidden" id="g' + n + '_babyfood_val" value="yes"/>' +
+      '</div>' +
+      '<div class="row2">' +
+        '<div class="field"><label>Email (optional)</label><input type="email" id="g' + n + '_email" placeholder="Optional"/></div>' +
+        '<div class="field"><label>Contact number (optional)</label><input type="tel" id="g' + n + '_phone" placeholder="Optional"/></div>' +
+      '</div>' +
+      '<div class="field"><label>Meal preference</label>' +
+        '<select id="g' + n + '_meal">' +
+          '<option value="No dietary requirements">No dietary requirements</option>' +
+          '<option value="Vegetarian">Vegetarian</option>' +
+          '<option value="Vegan">Vegan</option>' +
+        '</select></div>' +
+      '<div class="field"><label>Dietary restrictions or allergies</label>' +
+        '<input type="text" id="g' + n + '_dietary" placeholder="e.g. gluten free, nut allergy"/></div>';
+    document.getElementById('guest-list').appendChild(div);
+    if (guestCount >= maxGuests) document.getElementById('add-btn').style.display = 'none';
+    updateHeight();
+    scrollToElement(div);
+  }
+
+  function removeGuest(id) {
+    var el = document.getElementById('guest-' + id);
+    if (el) el.remove();
+    document.getElementById('add-btn').style.display = 'block';
+    updateHeight();
+  }
+
+  function delay(ms) {
+    return new Promise(function(resolve){ setTimeout(resolve, ms); });
+  }
+
+  function safeJsonParse(text) {
+    try { return text ? JSON.parse(text) : null; }
+    catch(e) { return text; }
+  }
+
+  function klaviyoCreateOrUpdateProfile(attributes) {
+    return fetch('https://a.klaviyo.com/client/profiles/?company_id=' + KLAVIYO_API, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'revision': KLAVIYO_REVISION
+      },
+      body: JSON.stringify({
+        data: {
+          type: 'profile',
+          attributes: attributes
+        }
+      })
+    }).then(function(res) {
+      return res.text().then(function(body) {
+        console.log('Profile response ' + res.status + ' for ' + attributes.email + ':', body);
+        if (res.status === 202 || res.status === 409 || res.ok) return safeJsonParse(body);
+        throw new Error('Profile error ' + res.status + ': ' + body);
+      });
+    });
+  }
+
+  function klaviyoSubscribe(profileAttrs, listId) {
+    var payload = {
+      data: {
+        type: 'subscription',
+        attributes: {
+          custom_source: 'Wedding RSVP',
+          profile: {
+            data: {
+              type: 'profile',
+              attributes: {
+                email: profileAttrs.email,
+                phone_number: profileAttrs.phone_number || undefined,
+                first_name: profileAttrs.first_name || undefined,
+                last_name: profileAttrs.last_name || undefined,
+                subscriptions: {
+                  email: {
+                    marketing: {
+                      consent: 'SUBSCRIBED'
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        relationships: {
+          list: {
+            data: {
+              type: 'list',
+              id: listId
+            }
+          }
+        }
+      }
+    };
+
+    return fetch('https://a.klaviyo.com/client/subscriptions/?company_id=' + KLAVIYO_API, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'revision': KLAVIYO_REVISION
+      },
+      body: JSON.stringify(payload)
+    }).then(function(res) {
+      return res.text().then(function(body) {
+        console.log('Subscribe response ' + res.status + ' for ' + profileAttrs.email + ' list ' + listId + ':', body);
+        if (res.status === 202 || res.status === 204 || res.status === 409 || res.ok) return safeJsonParse(body);
+        throw new Error('Subscribe failed ' + res.status + ': ' + body);
+      });
+    });
+  }
+
+  function upsertAndSubscribeProfile(attrs, listId) {
+    return klaviyoCreateOrUpdateProfile(attrs)
+      .then(function(){ return delay(500); })
+      .then(function(){ return klaviyoSubscribe(attrs, listId); });
+  }
+
+  function submitGuests(primaryEmail, primaryName, attending) {
+    var promises = [];
+    var listId = attending === 'yes' ? LIST_ATTENDING : LIST_NOT_ATTENDING;
+
+    for (var i = 1; i <= guestCount; i++) {
+      if (!document.getElementById('guest-' + i)) continue;
+
+      var firstName = val('g' + i + '_first').trim();
+      if (!firstName) continue;
+
+      var lastName  = val('g' + i + '_last').trim();
+      var relation  = val('g' + i + '_relation');
+      if (relation === 'Other') relation = 'Other: ' + (val('g' + i + '_other') || '');
+      var guestEmail = val('g' + i + '_email').trim().toLowerCase();
+      var ageGroup   = val('g' + i + '_age');
+
+      var babyFoodProvided = 'N/A';
+      if (ageGroup === 'Infant') {
+        babyFoodProvided = val('g' + i + '_babyfood_val') === 'yes' ? 'Yes' : 'No';
+      }
+
+      if (!guestEmail) {
+        var slug = (firstName + '_' + lastName).toLowerCase().replace(/[^a-z0-9]/g, '_');
+        guestEmail = 'guest_' + slug + '_' + primaryEmail.replace('@', '_at_') + '@rsvp.invalid';
+      }
+
+      var attrs = {
+        email: guestEmail,
+        first_name: firstName,
+        last_name: lastName,
+        phone_number: val('g' + i + '_phone') || undefined,
+        properties: {
+          attending: attending,
+          submitted_by: primaryName,
+          submitted_by_email: primaryEmail,
+          age_group: ageGroup,
+          meal_preference: val('g' + i + '_meal'),
+          dietary_restrictions: val('g' + i + '_dietary') || 'None',
+          relation_to_primary: relation,
+          contact_number: val('g' + i + '_phone') || 'None',
+          venue_baby_food_required: babyFoodProvided,
+          wedding_date: '21 November 2026',
+          venue: 'Pullman Albert Park'
+        }
+      };
+
+      promises.push(
+        upsertAndSubscribeProfile(attrs, listId)
+          .catch(function(err){ console.warn('Guest profile error:', err); })
+      );
+    }
+
+    return Promise.all(promises);
+  }
+
+  var VALID_TLDS = [
+    'com','net','org','edu','gov','mil','int',
+    'com.au','net.au','org.au','edu.au','gov.au','asn.au','id.au',
+    'co.uk','org.uk','me.uk','gov.uk','net.uk','ac.uk',
+    'co.nz','org.nz','net.nz','govt.nz',
+    'co.za','org.za','co.in','net.in','org.in',
+    'com.sg','edu.sg','gov.sg','com.hk','org.hk',
+    'co.jp','or.jp','ne.jp',
+    'io','me','co','ai','app','dev','id',
+    'uk','us','ca','au','nz','de','fr','it','es','nl','se','no','dk','fi',
+    'be','at','ch','ie','pt','pl','cz','hu','ro','gr','bg','hr','si','sk',
+    'br','mx','ar','cl','pe',
+    'sg','hk','jp','cn','in','kr','tw','my','ph','th','vn','id',
+    'za','ng','ke','gh','eg','ae','sa','il','tr','pk',
+    'ru','ua','by','kz',
+    'info','biz','name','pro','mobi','tel','asia','cat',
+    'online','site','tech','store','shop','blog','media','news',
+    'email','mail','cloud','digital','social','network',
+    'work','studio','agency','design','consulting','services',
+    'health','law','finance','realty'
+  ];
+
+  var BAD_TLDS = {
+    'cm':'com','om':'com','cmo':'com','ocm':'com','comm':'com',
+    'con':'com','vom':'com','gom':'com','cpm':'com','xom':'com',
+    'ney':'net','nte':'net','nrt':'net','ogr':'org','orb':'org'
+  };
+
+  function checkEmailTld(email) {
+    var parts = email.toLowerCase().split('@');
+    if (parts.length !== 2 || !parts[1]) return { ok: false, suggestion: null };
+    var dotParts = parts[1].split('.');
+    if (dotParts.length < 2) return { ok: false, suggestion: null };
+    var tld1 = dotParts[dotParts.length - 1];
+    var tld2 = dotParts.length >= 3 ? dotParts[dotParts.length - 2] + '.' + tld1 : null;
+    if (tld2 && VALID_TLDS.indexOf(tld2) !== -1) return { ok: true, suggestion: null };
+    if (VALID_TLDS.indexOf(tld1) !== -1) return { ok: true, suggestion: null };
+    if (BAD_TLDS[tld1]) {
+      var fixed = dotParts.slice(0, -1).join('.') + '.' + BAD_TLDS[tld1];
+      return { ok: false, suggestion: parts[0] + '@' + fixed };
+    }
+    return { ok: false, suggestion: null };
+  }
+
+  function showFieldErr(errId, inputId, msg, isSuggest) {
+    var errEl = document.getElementById(errId);
+    var inputEl = document.getElementById(inputId);
+    errEl.textContent = msg;
+    errEl.className = 'field-err' + (isSuggest ? ' suggest' : '');
+    errEl.classList.remove('hidden');
+    if (inputEl) inputEl.classList.add('invalid');
+  }
+
+  function hideFieldErr(errId, inputId) {
+    var errEl = document.getElementById(errId);
+    var inputEl = document.getElementById(inputId);
+    if (errEl) { errEl.classList.add('hidden'); errEl.textContent = ''; errEl.className = 'field-err hidden'; }
+    if (inputEl) inputEl.classList.remove('invalid');
+  }
+
+  function clearErr(id) { hideFieldErr('err-' + id, id); }
+  function clearEmailErr() { hideFieldErr('email-err', 'email'); }
+
+  function validateEmailField() {
+    var email = val('email').trim().toLowerCase();
+    if (!email) { showFieldErr('email-err', 'email', 'Please check your email address.', false); return false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showFieldErr('email-err', 'email', 'Please check your email address.', false); return false; }
+    var tldResult = checkEmailTld(email);
+    if (!tldResult.ok) {
+      var errEl = document.getElementById('email-err');
+      if (tldResult.suggestion) {
+        errEl.innerHTML = 'Did you mean <strong style="cursor:pointer;text-decoration:underline;" onclick="applyEmailSuggestion(\'' + tldResult.suggestion + '\')">' + tldResult.suggestion + '</strong>?';
+        errEl.className = 'field-err suggest';
+      } else {
+        errEl.textContent = "Please check your email — the ending doesn't look right.";
+        errEl.className = 'field-err';
+      }
+      errEl.classList.remove('hidden');
+      document.getElementById('email').classList.add('invalid');
+      return false;
+    }
+    return true;
+  }
+
+  function applyEmailSuggestion(suggested) {
+    document.getElementById('email').value = suggested;
+    hideFieldErr('email-err', 'email');
+  }
+
+  document.getElementById('rsvp-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    var formValid = true;
+    if (!val('first_name').trim()) { showFieldErr('err-first_name', 'first_name', 'Please check your first name.', false); formValid = false; }
+    if (!val('last_name').trim())  { showFieldErr('err-last_name',  'last_name',  'Please check your last name.',  false); formValid = false; }
+    if (!val('phone').trim())      { showFieldErr('err-phone',      'phone',      'Please check your contact number.', false); formValid = false; }
+    if (!validateEmailField()) formValid = false;
+
+    if (!formValid) {
+      var firstErr = document.querySelector('.field input.invalid');
+      scrollToElement(firstErr);
+      return;
+    }
+
+    var btn    = document.getElementById('submit-btn');
+    var errMsg = document.getElementById('error-msg');
+    btn.disabled = true;
+    btn.textContent = 'Submitting...';
+    errMsg.classList.add('hidden');
+
+    var attending   = val('attending-val');
+    var email       = val('email').trim().toLowerCase();
+    var primaryName = val('first_name').trim() + ' ' + val('last_name').trim();
+    var listId      = attending === 'yes' ? LIST_ATTENDING : LIST_NOT_ATTENDING;
+
+    var primaryAttrs = {
+      email: email,
+      first_name: val('first_name').trim(),
+      last_name:  val('last_name').trim(),
+      phone_number: val('phone') || undefined,
+      properties: {
+        attending:            attending,
+        age_group:            val('age_self'),
+        contact_number:       val('phone') || 'None',
+        meal_preference:      attending === 'yes' ? val('meal_self') : 'N/A',
+        dietary_restrictions: val('dietary_self') || 'None',
+        song_request:         attending === 'yes' ? (val('song') || 'None') : 'N/A',
+        message:              attending === 'yes' ? (val('message') || 'None') : (val('decline_message') || 'None'),
+        wedding_date:         '21 November 2026',
+        venue:                'Pullman Albert Park'
+      }
+    };
+
+    upsertAndSubscribeProfile(primaryAttrs, listId)
+      .then(function(){ return submitGuests(email, primaryName, attending); })
+      .then(function(){
+        document.getElementById('rsvp-form').style.display = 'none';
+        var successEl = document.getElementById('success-msg');
+        successEl.classList.remove('hidden');
+        if (attending === 'no') {
+          document.getElementById('success-attending').style.display = 'none';
+          document.getElementById('success-not-attending').style.display = 'block';
+        }
+        updateHeight();
+        scrollToTop();
+      })
+      .catch(function(err){
+        console.error('RSVP submission error:', err);
+        btn.disabled = false;
+        btn.textContent = 'Submit RSVP';
+        errMsg.classList.remove('hidden');
+        scrollToElement(errMsg);
+      });
+  });
+</script>
+</body>
+</html>
